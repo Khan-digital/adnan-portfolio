@@ -390,7 +390,7 @@ footer{padding:28px 0}
 /* Project previews: full-width rows with genuinely landscape screenshots */
 .project-grid{grid-template-columns:1fr;gap:28px}
 .project-visual.project-gallery{height:auto;aspect-ratio:32/9;padding:0;gap:5px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-.project-gallery img{display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:contain!important;mix-blend-mode:normal!important;background:#fffefa;border:0;padding:0;border-radius:0}
+.project-gallery img{display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:cover!important;mix-blend-mode:normal!important;background:#fffefa;border:0;padding:0;border-radius:0}
 .project-gallery img:first-child{background:#fff}
 .project-gallery[aria-label*="Carpooling"]{background:#e8eee7}
 .project-info p{max-width:54ch;line-height:1.55}
@@ -422,6 +422,11 @@ body{cursor:default}::selection{background:#b52220;color:white}
 @media(max-width:900px){.hero-avatar{width:230px;right:2%;top:auto;bottom:2%;opacity:.45}.hero-inner{padding-right:0}.hero h1{max-width:90%}.hero-copy,.kicker,.hero-bottom{max-width:78%}.hero-meta{text-align:left}.section{padding:82px 0}}
 @media(max-width:640px){.hero h1{font-size:clamp(58px,16vw,96px)}.hero-avatar{width:140px;bottom:5%;opacity:.35}.hero-copy,.kicker,.hero-bottom{max-width:100%}.hero-meta{max-width:100%}.section{padding:72px 0}.project-visual.project-gallery{background:#e8ebe4}.project-info{padding:24px}.project-info p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* HatDu poster previews: fill the project gallery frames, avoid tiny inset artwork */
+.project-visual.project-gallery[aria-label*="HatDu"]{aspect-ratio:16/7;grid-template-columns:1fr 1fr;overflow:hidden;background:#e8ebe4}
+.project-visual.project-gallery[aria-label*="HatDu"] img{object-fit:cover!important;width:100%;height:100%;min-height:0;}
+@media(max-width:640px){.project-visual.project-gallery[aria-label*="HatDu"]{aspect-ratio:auto;grid-template-columns:1fr}.project-visual.project-gallery[aria-label*="HatDu"] img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover!important}}
 </style>
   <meta name="google-site-verification" content="1fQ5klcvQhTEm7WsEvVTkYAuLZ_9c8VkeglMPF3e0is" />
 </head>
