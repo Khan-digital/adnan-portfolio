@@ -434,11 +434,11 @@ body{cursor:default}::selection{background:#b52220;color:white}
 .swing-anchor{position:absolute;top:0;left:50%;width:2px;height:10px;background:#20201e;z-index:4}
 .hero-heading.swing-message{position:relative;z-index:1;max-width:1180px;width:100%;margin:0;font-size:clamp(50px,9.5vw,132px);line-height:.91;letter-spacing:-.085em;min-height:2.1em;transition:opacity .28s,transform .28s}
 .hero-heading.swing-message.fade{opacity:0;transform:translateY(12px)}
-.logo-pendulum{position:absolute;top:0;left:50%;width:100px;height:390px;z-index:6;transform-origin:top center;animation:logo-pendulum-swing 4.8s cubic-bezier(.45,.04,.55,.96) infinite alternate;pointer-events:none}
+.logo-pendulum{position:absolute;top:0;left:50%;width:100px;height:390px;z-index:6;transform-origin:top center;animation:logo-pendulum-swing 4.8s cubic-bezier(.42,0,.58,1) infinite;pointer-events:none;will-change:transform}
 .pendulum-rope{position:absolute;top:0;left:50%;height:300px;width:2px;background:#20201e;transform:translateX(-50%)}
 .pendulum-logo{position:absolute;top:294px;left:50%;width:84px;height:84px;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:#a31c1b;color:#fff;font-size:20px;font-weight:900;letter-spacing:-.08em;border:4px solid #f5f2eb;box-shadow:0 5px 16px rgba(32,32,30,.18)}
 .pendulum-mark{position:absolute;right:5px;top:5px;font-size:12px;letter-spacing:0;color:#fff}
-@keyframes logo-pendulum-swing{from{transform:rotate(-58deg)}to{transform:rotate(58deg)}}
+@keyframes logo-pendulum-swing{0%,100%{transform:rotate(-58deg)}50%{transform:rotate(58deg)}}
 @media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(47px,13.4vw,78px);min-height:3em}.logo-pendulum{height:290px;width:80px}.pendulum-rope{height:220px}.pendulum-logo{top:214px;width:66px;height:66px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo-pendulum{animation:none;transform:rotate(0deg)}}
 </style>
@@ -614,11 +614,11 @@ body{cursor:default}::selection{background:#b52220;color:white}
 <script>
 (()=>{const node=document.getElementById('swing-message');if(!node)return;
 const lines=['I design products.<br><span class="accent">I make them work.</span>','UX thinking.<br><span class="accent">Visual craft.</span>','From idea to interface.<br><span class="accent">And implementation.</span>','I don’t stop at mockups.<br><span class="accent">I build and test.</span>','Bring me a challenge.<br><span class="accent">I’ll find the solution.</span>','Design. Prototype. Implement.<br><span class="accent">Iterate with purpose.</span>','Why hire me?<br><span class="accent">I connect design with delivery.</span>'];
-let i=0;const stage=document.querySelector('.hero-swing-stage');if(!stage)return;
+let i=0;const pendulum=document.querySelector('.logo-pendulum');if(!pendulum)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-function change(){node.classList.add('fade');setTimeout(()=>{i=(i+1)%lines.length;node.innerHTML=lines[i];node.classList.remove('fade')},260)}
-// A 4.8s pendulum animation crosses its center once every 2.4s; switch text at those crossings.
-setTimeout(()=>{change();setInterval(change,2400)},2400);
+function change(){node.classList.add('fade');window.setTimeout(()=>{i=(i+1)%lines.length;node.innerHTML=lines[i];node.classList.remove('fade')},280)}
+// Pendulum cycle is 4.8s; it crosses the vertical midpoint at 1.2s and every 2.4s after.
+window.setTimeout(()=>{change();window.setInterval(change,2400)},1200);
 })();
 </script></body>
 </html>
