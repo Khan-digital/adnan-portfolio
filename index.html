@@ -429,13 +429,17 @@ body{cursor:default}::selection{background:#b52220;color:white}
 @media(max-width:640px){.project-visual.project-gallery[aria-label*="HatDu"]{aspect-ratio:auto;grid-template-columns:1fr}.project-visual.project-gallery[aria-label*="HatDu"] img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover!important}}
 
 /* Signature swinging monogram: pendulum headline interaction */
-.hero-heading{position:relative;padding-top:clamp(72px,9vw,115px);}
-.logo-pendulum{position:absolute;top:0;left:clamp(190px,32vw,460px);width:84px;height:190px;z-index:6;transform-origin:top center;animation:logo-pendulum-swing 3.2s cubic-bezier(.45,.04,.55,.96) infinite alternate;pointer-events:none;}
-.pendulum-rope{position:absolute;top:0;left:50%;height:118px;width:1.5px;background:#20201e;transform:translateX(-50%);}
-.pendulum-logo{position:absolute;top:112px;left:50%;width:68px;height:68px;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:#a31c1b;color:#fff;font-size:17px;font-weight:900;letter-spacing:-.08em;border:3px solid #f5f2eb;box-shadow:0 5px 16px rgba(32,32,30,.18);}
-.pendulum-mark{position:absolute;right:4px;top:4px;font-size:11px;letter-spacing:0;color:#fff;}
-@keyframes logo-pendulum-swing{from{transform:rotate(-52deg)}to{transform:rotate(52deg)}}
-@media(max-width:640px){.hero-heading{padding-top:76px}.logo-pendulum{left:clamp(110px,36vw,230px);height:160px;width:70px}.pendulum-rope{height:92px}.pendulum-logo{top:88px;width:58px;height:58px;font-size:15px}}
+/* Full-width pendulum hero: headline changes as the logo sweeps across the canvas */
+.hero-swing-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:clamp(430px,65vh,690px);display:flex;align-items:center;padding:100px clamp(18px,7vw,100px) 60px;overflow:hidden}
+.swing-anchor{position:absolute;top:0;left:50%;width:2px;height:10px;background:#20201e;z-index:4}
+.hero-heading.swing-message{position:relative;z-index:1;max-width:1180px;width:100%;margin:0;font-size:clamp(50px,9.5vw,132px);line-height:.91;letter-spacing:-.085em;min-height:2.1em;transition:opacity .28s,transform .28s}
+.hero-heading.swing-message.fade{opacity:0;transform:translateY(12px)}
+.logo-pendulum{position:absolute;top:0;left:50%;width:100px;height:390px;z-index:6;transform-origin:top center;animation:logo-pendulum-swing 3.8s cubic-bezier(.45,.04,.55,.96) infinite alternate;pointer-events:none}
+.pendulum-rope{position:absolute;top:0;left:50%;height:300px;width:2px;background:#20201e;transform:translateX(-50%)}
+.pendulum-logo{position:absolute;top:294px;left:50%;width:84px;height:84px;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:#a31c1b;color:#fff;font-size:20px;font-weight:900;letter-spacing:-.08em;border:4px solid #f5f2eb;box-shadow:0 5px 16px rgba(32,32,30,.18)}
+.pendulum-mark{position:absolute;right:5px;top:5px;font-size:12px;letter-spacing:0;color:#fff}
+@keyframes logo-pendulum-swing{from{transform:rotate(-58deg)}to{transform:rotate(58deg)}}
+@media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(47px,13.4vw,78px);min-height:3em}.logo-pendulum{height:290px;width:80px}.pendulum-rope{height:220px}.pendulum-logo{top:214px;width:66px;height:66px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo-pendulum{animation:none;transform:rotate(0deg)}}
 </style>
   <meta name="google-site-verification" content="1fQ5klcvQhTEm7WsEvVTkYAuLZ_9c8VkeglMPF3e0is" />
@@ -453,7 +457,7 @@ body{cursor:default}::selection{background:#b52220;color:white}
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="kicker">Digital Product Designer · Germany</div>
-    <h1 class="hero-heading">Digital products, designed <span class="accent">with clarity.</span><span class="logo-pendulum" aria-hidden="true"><span class="pendulum-rope"></span><span class="pendulum-logo">AK<span class="pendulum-mark">↗</span></span></span></h1>
+    <div class="hero-swing-stage" aria-label="Why hire me"><div class="swing-anchor"></div><div class="hero-heading swing-message" id="swing-message">I design products.<br><span class="accent">I make them work.</span></div><div class="logo-pendulum" aria-hidden="true"><span class="pendulum-rope"></span><span class="pendulum-logo">AK<span class="pendulum-mark">↗</span></span></div></div>
     <p class="hero-copy">I’m a Germany-based digital designer focused on UX/UI and product experiences. I turn ideas into clear user journeys, thoughtful interfaces and working prototypes — combining visual craft, Figma and hands-on product testing.</p>
     <div class="hero-bottom">
       <div class="actions"><a class="btn" href="#work">Explore selected work ↓</a><a class="btn ghost" href="/cv.html">View CV ↗</a></div>
@@ -607,5 +611,17 @@ body{cursor:default}::selection{background:#b52220;color:white}
 <script>
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;const els=document.querySelectorAll('.section-head,.project,.experience-card,.process-grid,.about-grid,.contact-links,.archive-grid,.build-stage');els.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});els.forEach(el=>io.observe(el));}else els.forEach(el=>el.classList.add('visible'));})();
 </script>
-</body>
+<script>
+(()=>{const node=document.getElementById('swing-message');if(!node)return;
+const lines=[
+'I design products.<br><span class="accent">I make them work.</span>',
+'UX thinking.<br><span class="accent">Visual craft.</span>',
+'From idea to interface.<br><span class="accent">And implementation.</span>',
+'I don’t stop at mockups.<br><span class="accent">I build and test.</span>',
+'Bring me a challenge.<br><span class="accent">I’ll find the solution.</span>',
+'Design. Prototype. Implement.<br><span class="accent">Iterate with purpose.</span>',
+'Why hire me?<br><span class="accent">I connect design with delivery.</span>'
+];let i=0;setInterval(()=>{node.classList.add('fade');setTimeout(()=>{i=(i+1)%lines.length;node.innerHTML=lines[i];node.classList.remove('fade')},280)},1900);
+})();
+</script></body>
 </html>
