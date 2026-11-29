@@ -438,7 +438,7 @@ body{cursor:default}::selection{background:#b52220;color:white}
 .pendulum-rope{position:absolute;top:0;left:50%;height:300px;width:2px;background:#20201e;transform:translateX(-50%)}
 .pendulum-logo{position:absolute;top:294px;left:50%;width:84px;height:84px;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:#a31c1b;color:#fff;font-size:20px;font-weight:900;letter-spacing:-.08em;border:4px solid #f5f2eb;box-shadow:0 5px 16px rgba(32,32,30,.18)}
 .pendulum-mark{position:absolute;right:5px;top:5px;font-size:12px;letter-spacing:0;color:#fff}
-@keyframes logo-pendulum-swing{from{transform:rotate(-58deg)}to{transform:rotate(58deg)}}
+@keyframes logo-pendulum-swing{0%,100%{transform:rotate(-58deg)}25%{transform:rotate(0deg)}50%{transform:rotate(58deg)}75%{transform:rotate(0deg)}}
 @media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(47px,13.4vw,78px);min-height:3em}.logo-pendulum{height:290px;width:80px}.pendulum-rope{height:220px}.pendulum-logo{top:214px;width:66px;height:66px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo-pendulum{animation:none;transform:rotate(0deg)}}
 </style>
@@ -613,15 +613,13 @@ body{cursor:default}::selection{background:#b52220;color:white}
 </script>
 <script>
 (()=>{const node=document.getElementById('swing-message');if(!node)return;
-const lines=[
-'I design products.<br><span class="accent">I make them work.</span>',
-'UX thinking.<br><span class="accent">Visual craft.</span>',
-'From idea to interface.<br><span class="accent">And implementation.</span>',
-'I don’t stop at mockups.<br><span class="accent">I build and test.</span>',
-'Bring me a challenge.<br><span class="accent">I’ll find the solution.</span>',
-'Design. Prototype. Implement.<br><span class="accent">Iterate with purpose.</span>',
-'Why hire me?<br><span class="accent">I connect design with delivery.</span>'
-];let i=0;setInterval(()=>{node.classList.add('fade');setTimeout(()=>{i=(i+1)%lines.length;node.innerHTML=lines[i];node.classList.remove('fade')},280)},1900);
+const lines=['I design products.<br><span class="accent">I make them work.</span>','UX thinking.<br><span class="accent">Visual craft.</span>','From idea to interface.<br><span class="accent">And implementation.</span>','I don’t stop at mockups.<br><span class="accent">I build and test.</span>','Bring me a challenge.<br><span class="accent">I’ll find the solution.</span>','Design. Prototype. Implement.<br><span class="accent">Iterate with purpose.</span>','Why hire me?<br><span class="accent">I connect design with delivery.</span>'];
+let i=0,phase=0;const stage=document.querySelector('.hero-swing-stage');if(!stage)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)return;
+function change(){node.classList.add('fade');setTimeout(()=>{i=(i+1)%lines.length;node.innerHTML=lines[i];node.classList.remove('fade')},260)}
+// The text is hidden exactly as the pendulum crosses the vertical center on its return and outbound pass.
+setInterval(()=>{phase++;change()},2000);
 })();
 </script></body>
 </html>
