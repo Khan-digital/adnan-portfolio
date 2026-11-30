@@ -441,6 +441,13 @@ body{cursor:default}::selection{background:#b52220;color:white}
 @keyframes logo-pendulum-swing{0%,100%{transform:rotate(-58deg)}50%{transform:rotate(58deg)}}
 @media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(47px,13.4vw,78px);min-height:3em}.logo-pendulum{height:290px;width:80px}.pendulum-rope{height:220px}.pendulum-logo{top:214px;width:66px;height:66px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo-pendulum{animation:none;transform:rotate(0deg)}}
+
+/* Desktop headline readability refinement */
+.hero-swing-stage{padding-inline:clamp(24px,8vw,120px)}
+.hero-heading.swing-message{max-width:1080px;font-size:clamp(48px,7vw,104px);line-height:1.04;letter-spacing:-.055em;text-wrap:balance;min-height:2.08em;overflow-wrap:normal}
+@media(min-width:1200px){.hero-heading.swing-message{max-width:1000px;font-size:clamp(72px,6.3vw,100px)}}
+@media(max-width:900px){.hero-heading.swing-message{font-size:clamp(48px,8.5vw,86px);line-height:1.02;letter-spacing:-.05em}}
+@media(max-width:640px){.hero-heading.swing-message{font-size:clamp(46px,12.5vw,76px);line-height:1;letter-spacing:-.055em}}
 </style>
   <meta name="google-site-verification" content="1fQ5klcvQhTEm7WsEvVTkYAuLZ_9c8VkeglMPF3e0is" />
 </head>
