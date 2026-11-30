@@ -448,6 +448,14 @@ body{cursor:default}::selection{background:#b52220;color:white}
 @media(min-width:1200px){.hero-heading.swing-message{max-width:1000px;font-size:clamp(72px,6.3vw,100px)}}
 @media(max-width:900px){.hero-heading.swing-message{font-size:clamp(48px,8.5vw,86px);line-height:1.02;letter-spacing:-.05em}}
 @media(max-width:640px){.hero-heading.swing-message{font-size:clamp(46px,12.5vw,76px);line-height:1;letter-spacing:-.055em}}
+
+/* Prevent swing headline from being clipped or pushed outside desktop viewport */
+.hero-swing-stage{width:100%;margin-left:0;max-width:100%;min-width:0;padding:clamp(70px,9vw,115px) clamp(20px,4vw,60px) 55px;overflow:visible}
+.hero-heading.swing-message{width:100%;max-width:100%;min-width:0;font-size:clamp(42px,5.6vw,82px);line-height:1.08;letter-spacing:-.045em;min-height:2.2em;overflow-wrap:break-word;word-break:normal}
+.logo-pendulum{left:50%;max-width:100%}
+@media(min-width:1200px){.hero-swing-stage{padding-inline:clamp(32px,5vw,75px)}.hero-heading.swing-message{font-size:clamp(64px,5.5vw,86px)}}
+@media(max-width:900px){.hero-swing-stage{padding:105px 24px 55px}.hero-heading.swing-message{font-size:clamp(44px,7vw,72px)}}
+@media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(43px,11.5vw,70px);min-height:3em;line-height:1.04}}
 </style>
   <meta name="google-site-verification" content="1fQ5klcvQhTEm7WsEvVTkYAuLZ_9c8VkeglMPF3e0is" />
 </head>
