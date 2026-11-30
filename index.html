@@ -456,6 +456,10 @@ body{cursor:default}::selection{background:#b52220;color:white}
 @media(min-width:1200px){.hero-swing-stage{padding-inline:clamp(32px,5vw,75px)}.hero-heading.swing-message{font-size:clamp(64px,5.5vw,86px)}}
 @media(max-width:900px){.hero-swing-stage{padding:105px 24px 55px}.hero-heading.swing-message{font-size:clamp(44px,7vw,72px)}}
 @media(max-width:640px){.hero-swing-stage{min-height:470px;padding:105px 18px 50px}.hero-heading.swing-message{font-size:clamp(43px,11.5vw,70px);min-height:3em;line-height:1.04}}
+
+/* Final layout correction: reserve avatar space only for supporting copy, not swing headline */
+@media(min-width:901px){.hero-inner{padding-right:0!important}.hero-swing-stage{display:block;width:100%;margin:0;min-height:clamp(390px,56vh,590px);padding:75px 0 45px;overflow:visible}.hero-heading.swing-message{width:min(100%,960px);max-width:960px;font-size:clamp(58px,6.1vw,90px);line-height:1.04;letter-spacing:-.05em;min-height:2.1em}.hero-copy,.hero-bottom{max-width:760px}.hero-avatar{width:clamp(230px,26vw,340px);right:3%;top:58%;opacity:.92}}
+@media(max-width:900px){.hero-inner{padding-right:0!important}.hero-swing-stage{width:100%;margin:0;padding:100px 0 50px}.hero-heading.swing-message{max-width:100%;width:100%;font-size:clamp(44px,7vw,72px)}}
 </style>
   <meta name="google-site-verification" content="1fQ5klcvQhTEm7WsEvVTkYAuLZ_9c8VkeglMPF3e0is" />
 </head>
